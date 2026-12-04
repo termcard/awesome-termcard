@@ -45,6 +45,7 @@ Every card here is checked: it is a live Termcard card on npm, or one hosted on 
 
 - [Builder](https://termcard.dev/build): build a card in the browser with a live preview; nothing is uploaded.
 - [`npm create termcard`](https://www.npmjs.com/package/create-termcard): the same in the terminal, with a wizard.
+- [Card template](https://github.com/termcard/card-template): publish from GitHub without installing anything; edit one file, run one workflow.
 - [How to make an npx business card](https://termcard.dev/guides/npx-business-card): the whole way, in about two minutes.
 - [Examples](https://termcard.dev/examples): nine starting points, each opens in the builder as a template.
 - [Termcard Pro](https://termcard.dev/pricing): host a card on termcard.dev without an npm account (`npx termcard you`).
@@ -73,6 +74,7 @@ and help you create a card.
 
 ## Tools
 
+- [Embed](https://github.com/termcard/embed): put your card on any web page with `<termcard-card name="you">`, menu, QR codes and languages included.
 - [Logo tool](https://termcard.dev/logo): turn a logo image into text art for a card, in the browser.
 - [README badge](https://termcard.dev/guides/github-profile): `![npx you](https://termcard.dev/badge/you.svg)`.
 - [JSON Schema](https://termcard.dev/schema.json): autocompletion and checks for `card.config.json` in your editor.
