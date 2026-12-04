@@ -33,11 +33,11 @@ Every card here is checked: it is a live Termcard card on npm, or one hosted on 
 
 ### People
 
-- [`npx aepasahan`](https://www.npmjs.com/package/aepasahan) · **Ahmet Erkan Paşahan**: Maker of Termcard and founder of Creetive Lab, in Istanbul.
+- [`npx aepasahan`](https://www.npmjs.com/package/aepasahan) · **Ahmet Erkan Paşahan**: Maker of Termcard and founder of Creetivelab, in Istanbul.
 
 ### Companies and studios
 
-- [`npx creetivelab`](https://www.npmjs.com/package/creetivelab) · **Creetive Lab**: Design, software and branding studio in Istanbul.
+- [`npx creetivelab`](https://www.npmjs.com/package/creetivelab) · **Creetivelab**: Design, software and branding studio in Istanbul.
 
 <!-- cards:end -->
 
