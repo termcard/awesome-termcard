@@ -8,13 +8,12 @@ on:
   workflow_dispatch:
     inputs:
       verify:
-        description: Only check that this workflow may open pull requests (changes nothing)
+        description: Only check that this workflow may open pull requests (opens and closes a draft)
         type: boolean
         default: false
 permissions:
   contents: write
   pull-requests: write
-  actions: read
 concurrency:
   group: sync-wall
   cancel-in-progress: false
@@ -31,9 +30,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          allowed=$(gh api "repos/$GITHUB_REPOSITORY/actions/permissions/workflow" --jq .can_approve_pull_request_reviews)
-          echo "Allow GitHub Actions to create and approve pull requests: $allowed"
-          [ "$allowed" = "true" ] || { echo "::error::Turn on Settings › Actions › General › Allow GitHub Actions to create and approve pull requests"; exit 1; }
+          # Opens a draft pull request with a throwaway file, then closes it and deletes its branch.
+          git config user.name "termcard-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C wall-sync-verify
+          date -u > .sync-verify
+          git add -f .sync-verify && git commit -qm "Verify: this workflow may open pull requests"
+          git push --force -q origin wall-sync-verify
+          if url=$(gh pr create --draft --head wall-sync-verify --base main --title "Verify (closes itself)" --body "Checks that the card wall sync may open pull requests."); then
+            echo "✓ Opened $url"; gh pr close wall-sync-verify --delete-branch --comment "✓ Verified; closing." && echo "✓ Closed and deleted the branch"
+          else
+            git push -q origin --delete wall-sync-verify
+            echo "::error::Can't open pull requests: turn on Settings › Actions › General › Allow GitHub Actions to create and approve pull requests (organization and repository)"; exit 1
+          fi
       - name: Read the card wall
         if: ${{ !inputs.verify }}
         run: node scripts/sync-wall.mjs
