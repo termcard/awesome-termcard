@@ -1,0 +1,19 @@
+{
+  "$comment": "The cards in README.md. Edit this file, then run `node scripts/build.mjs`. Rules: CONTRIBUTING.md. Entries with \"source\": \"wall\" are kept in sync with termcard.dev/wall by a daily workflow; don't edit those by hand.",
+  "cards": [
+    {
+      "npm": "aepasahan",
+      "name": "Ahmet Erkan Paşahan",
+      "description": "Maker of Termcard and founder of Creetive Lab, in Istanbul.",
+      "category": "people",
+      "source": "pr"
+    },
+    {
+      "npm": "creetivelab",
+      "name": "Creetive Lab",
+      "description": "Design, software and branding studio in Istanbul.",
+      "category": "organizations",
+      "source": "pr"
+    }
+  ]
+}

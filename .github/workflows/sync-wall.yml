@@ -1,0 +1,43 @@
+name: Sync the card wall
+# Once a day: cards approved on termcard.dev/wall are added (and ones that left it are removed) in a pull request.
+# Needs Settings › Actions › General › "Allow GitHub Actions to create and approve pull requests" (also allowed
+# at the organization level).
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: sync-wall
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Read the card wall
+        run: node scripts/sync-wall.mjs
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- cards.json README.md; then echo "Nothing to do."; exit 0; fi
+          node scripts/check.mjs --offline
+          branch=wall-sync
+          git config user.name "termcard-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$branch"
+          git add cards.json README.md
+          git commit -m "Card wall: $(grep -c '^- ' .sync-summary.md) change(s)"
+          git push --force origin "$branch"
+          body="$(printf 'Cards from [termcard.dev/wall](https://termcard.dev/wall). Their owners confirmed by email and the card was reviewed there.\n\n%s\n' "$(cat .sync-summary.md)")"
+          if gh pr view "$branch" --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$branch" --body "$body"
+          else
+            gh pr create --head "$branch" --base main --title "Card wall: new and removed cards" --body "$body"
+          fi

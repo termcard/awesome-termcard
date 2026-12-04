@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Add my card
+    url: https://termcard.dev/wall#add
+    about: Put it on the card wall; once approved, it's added here automatically.
+  - name: Termcard itself (bugs, ideas)
+    url: https://github.com/aepasahan/termcard/issues
+    about: Issues about the CLI, the builder or the MCP server.
